@@ -1,0 +1,49 @@
+# _data/courses.yml
+dockerfund:
+  title: "Fundamentos de Docker" # COLOCAR EL NOMBRE DEL CURSO
+  intro: "DESCRIPCIÓN_DEL_CURSO_AQUI"
+  labs:
+
+    - id: lab1
+      title: "Despliegue de una aplicación Node.js simple con Docker"
+      url: "/lab1/lab1/"
+      duration: "60 min"
+      desc: "Construye y conteneriza una aplicación Node.js con Express, validando imagen, puertos, logs y ciclo de vida."
+
+    - id: lab2
+      title: "Operaciones esenciales con contenedores Docker"
+      url: "/lab2/lab2/"
+      duration: "60 min"
+      desc: "Administra contenedores e imágenes Docker mediante ejecución, inspección, logs, monitoreo y ciclo de vida."
+
+    - id: lab3
+      title: "Construcción de una imagen Docker multietapa"
+      url: "/lab3/lab3/"
+      duration: "60 min"
+      desc: "Construye y compara imágenes Docker tradicionales y Multi-Stage, validando capas, etapas, runtime y seguridad."
+
+    - id: lab4
+      title: "Persistencia de datos con volúmenes y bind mounts"
+      url: "/lab4/lab4/"
+      duration: "60 min"
+      desc: "Implementa persistencia con named volumes y bind mounts, validando SQLite, montajes y ciclo de vida de datos."
+
+    - id: lab5
+      title: "Redes y comunicación entre contenedores"
+      url: "/lab5/lab5/"
+      duration: "60 min"
+      desc: "Implementa redes Docker con DNS interno, aislamiento, PostgreSQL, API y Nginx como reverse proxy."
+
+    - id: lab6
+      title: "Orquestación de servicios con Docker Compose"
+      url: "/lab6/lab6/"
+      duration: "60 min"
+      desc: "Orquesta API, PostgreSQL y Nginx con Docker Compose, validando redes, healthchecks, volumen y escalado."
+
+    # ESTRUCTURA DE SUB-PRACTICA OCUPAR SI ES NECESARIO SINO BORRAR
+    # - id: lab61
+    #   number: "6.1"
+    #   title: "Despliegue de servicios en Docker Swarm"
+    #   url:  "/capitulo6/lab61/"
+    #   duration: "60 min"
+    #   desc: "DESCRIPCION_CORTA_DE_LA_PRACTICA" # DESCRIPCION BREVE DE LA PRACTICA 100-120 CARACTERES

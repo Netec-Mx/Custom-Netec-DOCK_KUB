@@ -1,0 +1,63 @@
+lab1:
+  results:
+    - "**Resultado esperado:** Entorno de trabajo preparado y validado con Docker Desktop, Node.js, npm y Git Bash disponibles, además de la estructura inicial del proyecto creada correctamente en VS Code."
+    - "**Resultado esperado:** Backend Node.js con Express implementado y validado localmente, comprobando creación, consulta, actualización y eliminación de contactos almacenados temporalmente en memoria."
+    - "**Resultado esperado:** Interfaz web HTML, CSS y JavaScript integrada con la API, permitiendo administrar contactos desde el navegador mediante operaciones CRUD y comunicación HTTP con el backend."
+    - "**Resultado esperado:** Aplicación contenerizada y ejecutada correctamente con Docker, validando construcción de la imagen, publicación del puerto, logs, comandos internos, inspección, métricas y ciclo de vida del contenedor."
+
+lab2:
+  results:
+    - "**Resultado esperado:** Entorno de trabajo preparado con Docker Desktop y Git Bash operativos, además de la carpeta de la práctica y el archivo README.md creados correctamente."
+    - "**Resultado esperado:** Ciclo inicial de Docker validado con hello-world, comprobando descarga de imagen, ejecución del contenedor, finalización automática y consulta posterior de logs."
+    - "**Resultado esperado:** Contenedor Ubuntu ejecutado en modo interactivo, verificando sistema operativo, hostname, sistema de archivos temporal y comportamiento al finalizar el proceso principal."
+    - "**Resultado esperado:** Contenedor Ubuntu administrado en segundo plano mediante exec, inspect, logs y stats, diferenciando procesos internos de la ejecución principal del contenedor."
+    - "**Resultado esperado:** Ciclo de vida de un contenedor administrado correctamente mediante stop, start, restart y rm, comprobando la diferencia entre detener, reutilizar y eliminar."
+    - "**Resultado esperado:** Imágenes Docker administradas mediante búsqueda, descarga, listado y eliminación controlada, validando dependencias entre imágenes y contenedores existentes."
+    - "**Resultado esperado:** Servicio Nginx desplegado y validado mediante publicación de puertos, logs, procesos y comandos de limpieza segura sin afectar recursos ajenos al laboratorio."
+    - "**Resultado esperado:** Comandos y conceptos esenciales documentados en README.md, consolidando las diferencias entre run, exec, stop, start, restart, rm, imágenes y contenedores."
+
+lab3:
+  results:
+    - "**Resultado esperado:** Entorno de trabajo preparado y validado para construir imágenes Docker, con el directorio de la práctica creado y el motor Docker disponible desde Git Bash."
+    - "**Resultado esperado:** Backend de la Práctica 1 reutilizado correctamente, verificando la presencia de server.js, package.json y package-lock.json para las construcciones posteriores."
+    - "**Resultado esperado:** Frontend y contexto de construcción preparados con .dockerignore, excluyendo dependencias locales y archivos innecesarios antes de ejecutar los builds."
+    - "**Resultado esperado:** Imagen tradicional construida y validada funcionalmente, comprobando ejecución del contenedor, publicación del puerto y respuesta correcta de la API."
+    - "**Resultado esperado:** Imagen Multi-Stage creada mediante etapas deps y runtime, utilizando COPY --from para transferir únicamente las dependencias requeridas por la aplicación."
+    - "**Resultado esperado:** Imágenes tradicional y multietapa comparadas mediante tamaño e historial de capas, identificando la separación entre construcción y runtime final."
+    - "**Resultado esperado:** Etapa intermedia deps construida mediante --target e inspeccionada como imagen independiente para comprender su uso en diagnóstico, pruebas y pipelines."
+    - "**Resultado esperado:** Runtime multietapa validado mediante API, frontend y usuario no privilegiado, confirmando que la optimización conserva la funcionalidad de la aplicación."
+    - "**Resultado esperado:** Contenedores e imágenes creados durante la práctica eliminados de forma controlada, verificando que no permanezcan recursos asociados al prefijo contactos-."
+
+lab4:
+  results:
+    - "**Resultado esperado:** Estructura del proyecto preparada correctamente con backend, frontend, directorio de datos, Dockerfile y reglas de exclusión definidas en .dockerignore."
+    - "**Resultado esperado:** Backend Node.js con Express y SQLite implementado y validado localmente, comprobando salud, acceso a la base de datos y operaciones básicas sobre contactos."
+    - "**Resultado esperado:** Frontend integrado con la API y validado desde el navegador, permitiendo registrar, consultar y eliminar contactos mediante una interfaz web sencilla."
+    - "**Resultado esperado:** Imagen Docker construida correctamente con Node.js 24, dependencias reproducibles y HEALTHCHECK funcional para validar aplicación y acceso a SQLite."
+    - "**Resultado esperado:** Persistencia de datos comprobada mediante un named volume, demostrando que contactos.db y sus registros sobreviven a la eliminación y recreación del contenedor."
+    - "**Resultado esperado:** Bind mount utilizado correctamente para modificar el frontend desde el host sin reconstruir la imagen, manteniendo al mismo tiempo los datos persistentes en el named volume."
+    - "**Resultado esperado:** Ciclo de vida del almacenamiento validado mediante inspección y eliminación controlada de contenedores y volúmenes, comprobando cuándo los datos persisten y cuándo se destruyen."
+
+lab5:
+  results:
+    - "**Resultado esperado:** Estructura del proyecto preparada correctamente con directorios para API, PostgreSQL y Nginx, además del Dockerfile y reglas de exclusión necesarias."
+    - "**Resultado esperado:** Script de inicialización de PostgreSQL preparado con la tabla usuarios y registros base, listo para ejecutarse durante la primera creación del volumen de datos."
+    - "**Resultado esperado:** API Node.js con Express y pg implementada correctamente, utilizando variables de entorno para conectarse a PostgreSQL mediante el nombre DNS interno db."
+    - "**Resultado esperado:** Imagen personalizada de la API construida con Node.js 24 y HEALTHCHECK funcional, validando aplicación y conectividad con PostgreSQL."
+    - "**Resultado esperado:** Redes frontend-net y backend-net creadas y PostgreSQL desplegado únicamente en la red privada, con volumen persistente y sin publicar el puerto 5432 al host."
+    - "**Resultado esperado:** API desplegada en backend-net y comunicación con PostgreSQL validada mediante DNS interno, healthcheck, consultas y registro de nuevos usuarios."
+    - "**Resultado esperado:** Nginx configurado como reverse proxy en frontend-net y backend-net, exponiendo el único puerto público y validando la cadena Nginx → API → PostgreSQL."
+    - "**Resultado esperado:** Aislamiento y resolución DNS comprobados entre redes, demostrando que los servicios sólo pueden resolverse cuando comparten una red Docker."
+    - "**Resultado esperado:** Contenedores, redes, volumen e imagen personalizada eliminados de forma controlada, verificando que no permanezcan recursos creados por la práctica."
+
+lab6:
+  results:
+    - "**Resultado esperado:** Estructura del proyecto preparada con API, PostgreSQL, Nginx, Dockerfile, docker-compose.yml, archivos de entorno y reglas de exclusión correctamente organizados."
+    - "**Resultado esperado:** API Node.js implementada con endpoints de salud, usuarios e identificación de instancia, utilizando PostgreSQL como almacenamiento y variables de entorno para la conexión."
+    - "**Resultado esperado:** Script de inicialización de PostgreSQL preparado con la tabla usuarios y registros base, listo para ejecutarse durante la creación inicial del volumen."
+    - "**Resultado esperado:** Nginx configurado como reverse proxy hacia el servicio api, utilizando resolución DNS interna proporcionada por Docker Compose."
+    - "**Resultado esperado:** Imagen personalizada de la API definida con Node.js 24, dependencias reproducibles y HEALTHCHECK capaz de validar la comunicación con PostgreSQL."
+    - "**Resultado esperado:** Modelo Docker Compose validado correctamente con servicios, redes, volumen, variables de entorno y dependencias condicionadas mediante service_healthy."
+    - "**Resultado esperado:** Stack completo levantado y validado mediante Compose, comprobando healthchecks, logs, consultas SQL, endpoints, redes, volumen y comunicación Nginx → API → PostgreSQL."
+    - "**Resultado esperado:** Servicio API escalado a múltiples réplicas y validado mediante índices y hostnames distintos, comprobando creación y reducción controlada de instancias."
+    - "**Resultado esperado:** Stack eliminado de forma controlada con sus redes y volumen, verificando que no permanezcan servicios activos ni recursos administrados por el proyecto."

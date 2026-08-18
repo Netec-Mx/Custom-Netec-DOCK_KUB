@@ -56,17 +56,17 @@ Preparar la estructura de archivos que representará el modelo Compose, el códi
 
 #### Tarea 1.1
 
-- **Paso 1.** Inicia sesión con el usuario asignado y confirma que **Docker Desktop** se encuentre ejecutándose correctamente.
+- {% include step_label.html %} Inicia sesión con el usuario asignado y confirma que **Docker Desktop** se encuentre ejecutándose correctamente.
 
-- **Paso 2.** Abre **Visual Studio Code (VS Code)** desde el Escritorio, el menú Inicio o el acceso disponible en el ambiente.
+- {% include step_label.html %} Abre **Visual Studio Code (VS Code)** desde el Escritorio, el menú Inicio o el acceso disponible en el ambiente.
 
-- **Paso 3.** Abre la terminal integrada mediante **View → Terminal**.
-
-
-- **Paso 4.** Selecciona **Git Bash** como shell activo para trabajar con los mismos comandos utilizados durante las prácticas anteriores.
+- {% include step_label.html %} Abre la terminal integrada mediante **View → Terminal**.
 
 
-- **Paso 5.** Navega al directorio `dockerlabs` y confirma la ubicación.
+- {% include step_label.html %} Selecciona **Git Bash** como shell activo para trabajar con los mismos comandos utilizados durante las prácticas anteriores.
+
+
+- {% include step_label.html %} Navega al directorio `dockerlabs` y confirma la ubicación.
 
   ```bash
   cd ~/Desktop/dockerlabs
@@ -77,14 +77,14 @@ Preparar la estructura de archivos que representará el modelo Compose, el códi
   {: .lab-note .info .compact}
 
 
-- **Paso 6.** Crea el directorio de la práctica y los subdirectorios necesarios.
+- {% include step_label.html %} Crea el directorio de la práctica y los subdirectorios necesarios.
 
   ```bash
   mkdir -p lab6-dockercompose/{api,db,proxy}
   cd lab6-dockercompose
   ```
 
-- **Paso 7.** Crea los archivos de código, configuración y orquestación.
+- {% include step_label.html %} Crea los archivos de código, configuración y orquestación.
 
   ```bash
   touch api/package.json
@@ -98,7 +98,7 @@ Preparar la estructura de archivos que representará el modelo Compose, el códi
   touch .gitignore
   ```
 
-- **Paso 8.** Confirma que la estructura sea equivalente a la siguiente.
+- {% include step_label.html %} Confirma que la estructura sea equivalente a la siguiente.
 
   ```text
   lab6-dockercompose/
@@ -116,7 +116,7 @@ Preparar la estructura de archivos que representará el modelo Compose, el códi
   └── .gitignore
   ```
 
-- **Paso 9.** Agrega reglas a `.dockerignore` para evitar enviar dependencias locales, metadatos y el archivo `.env` al contexto de construcción.
+- {% include step_label.html %} Agrega reglas a `.dockerignore` para evitar enviar dependencias locales, metadatos y el archivo `.env` al contexto de construcción.
 
   ```text
   api/node_modules
@@ -131,7 +131,7 @@ Preparar la estructura de archivos que representará el modelo Compose, el códi
   npm-debug.log*
   ```
 
-- **Paso 10.** Agrega `.env` a `.gitignore` para evitar versionar accidentalmente credenciales de laboratorio.
+- {% include step_label.html %} Agrega `.env` a `.gitignore` para evitar versionar accidentalmente credenciales de laboratorio.
 
   ```text
   .env
@@ -141,7 +141,7 @@ Preparar la estructura de archivos que representará el modelo Compose, el códi
   > **Importante.** `.env` contendrá una contraseña didáctica. Aunque se utiliza únicamente en un ambiente local, debe tratarse como configuración sensible y no versionarse.
   {: .lab-note .important .compact}
 
-- **Paso 11.** Valida la estructura completa.
+- {% include step_label.html %} Valida la estructura completa.
 
   ```bash
   ls -la -R
@@ -163,7 +163,7 @@ Crear la API que utilizará PostgreSQL como almacenamiento y exponer endpoints d
 
 #### Tarea 2.1
 
-- **Paso 12.** Abre `api/package.json` y agrega la definición mínima del proyecto.
+- {% include step_label.html %} Abre `api/package.json` y agrega la definición mínima del proyecto.
 
   ```json
   {
@@ -178,7 +178,7 @@ Crear la API que utilizará PostgreSQL como almacenamiento y exponer endpoints d
   }
   ```
 
-- **Paso 13.** Instala Express y el cliente PostgreSQL desde el directorio `api`.
+- {% include step_label.html %} Instala Express y el cliente PostgreSQL desde el directorio `api`.
 
   ```bash
   cd api
@@ -188,7 +188,7 @@ Crear la API que utilizará PostgreSQL como almacenamiento y exponer endpoints d
   > **Salida esperada.** npm debe instalar Express y `pg` sin errores, actualizar `package.json`, generar `package-lock.json` y crear `node_modules/`. Las opciones `--no-audit --no-fund` evitan mensajes adicionales de auditoría y financiamiento durante el laboratorio.
   {: .lab-note .info .compact}
 
-- **Paso 14.** Abre `server.js` y agrega la siguiente implementación.
+- {% include step_label.html %} Abre `server.js` y agrega la siguiente implementación.
 
   ```javascript
   import express from 'express';
@@ -299,7 +299,7 @@ Crear la API que utilizará PostgreSQL como almacenamiento y exponer endpoints d
   > **Nota.** El endpoint `/instance` devuelve el hostname del contenedor y será utilizado para comprobar que dos réplicas del servicio API son instancias diferentes.
   {: .lab-note .info .compact}
 
-- **Paso 15.** Confirma que existe `package-lock.json` y regresa a la raíz del proyecto.
+- {% include step_label.html %} Confirma que existe `package-lock.json` y regresa a la raíz del proyecto.
 
   ```bash
   ls -la
@@ -321,7 +321,7 @@ Definir el esquema y los registros que la imagen oficial de PostgreSQL cargará 
 
 #### Tarea 3.1
 
-- **Paso 16.** Abre `db/init.sql` y agrega el siguiente contenido.
+- {% include step_label.html %} Abre `db/init.sql` y agrega el siguiente contenido.
 
   ```sql
   CREATE TABLE IF NOT EXISTS usuarios (
@@ -339,7 +339,7 @@ Definir el esquema y los registros que la imagen oficial de PostgreSQL cargará 
   > **Nota.** `POSTGRES_DB=agenda` creará directamente la base utilizada por la aplicación, por lo que el script no necesita ejecutar `CREATE DATABASE` ni cambiar manualmente de conexión.
   {: .lab-note .info .compact}
 
-- **Paso 17.** Valida el contenido del script.
+- {% include step_label.html %} Valida el contenido del script.
 
   ```bash
   cat db/init.sql
@@ -360,7 +360,7 @@ Definir Nginx como único punto de entrada al stack y reenviar tráfico HTTP hac
 
 #### Tarea 4.1
 
-- **Paso 18.** Abre `proxy/nginx.conf` y agrega la siguiente configuración.
+- {% include step_label.html %} Abre `proxy/nginx.conf` y agrega la siguiente configuración.
 
   ```nginx
   events {}
@@ -390,7 +390,7 @@ Definir Nginx como único punto de entrada al stack y reenviar tráfico HTTP hac
   > **Nota.** Dentro de una red Compose, `api` corresponde al nombre del servicio y puede resolverse mediante DNS interno sin conocer el nombre real o la IP del contenedor.
   {: .lab-note .info .compact}
 
-- **Paso 19.** Revisa la configuración guardada.
+- {% include step_label.html %} Revisa la configuración guardada.
 
   ```bash
   cat proxy/nginx.conf
@@ -411,7 +411,7 @@ Construir una imagen basada en Node.js 24 LTS, instalar dependencias reproducibl
 
 #### Tarea 5.1
 
-- **Paso 20.** Abre `Dockerfile.api` y agrega el siguiente contenido.
+- {% include step_label.html %} Abre `Dockerfile.api` y agrega el siguiente contenido.
 
   ```dockerfile
   FROM node:24-alpine
@@ -449,7 +449,7 @@ Declarar servicios, redes, volumen, healthchecks y dependencias, y validar el mo
 
 #### Tarea 6.1
 
-- **Paso 21.** Abre `.env` y agrega las variables utilizadas por Compose.
+- {% include step_label.html %} Abre `.env` y agrega las variables utilizadas por Compose.
 
   ```env
   APP_PORT=8080
@@ -462,7 +462,7 @@ Declarar servicios, redes, volumen, healthchecks y dependencias, y validar el mo
   > **Nota.** `APP_PORT` representa el puerto público de la aplicación en el host. La API continúa escuchando internamente en el puerto 3000.
   {: .lab-note .info .compact}
 
-- **Paso 22.** Abre `docker-compose.yml` y agrega el siguiente modelo.
+- {% include step_label.html %} Abre `docker-compose.yml` y agrega el siguiente modelo.
 
   ```yaml
   services:
@@ -561,7 +561,7 @@ Declarar servicios, redes, volumen, healthchecks y dependencias, y validar el mo
   > **Nota para Windows + Git Bash.** En esta práctica los bind mounts se declaran dentro de `docker-compose.yml` mediante rutas relativas como `./db/init.sql` y `./proxy/nginx.conf`. Docker Compose resuelve estas rutas desde el directorio del proyecto, por lo que no es necesario anteponer `MSYS_NO_PATHCONV=1` a los comandos `docker compose`.
   {: .lab-note .info .compact}
 
-- **Paso 23.** Valida la sintaxis y la interpolación de variables antes de crear cualquier recurso.
+- {% include step_label.html %} Valida la sintaxis y la interpolación de variables antes de crear cualquier recurso.
 
   ```bash
   docker compose config
@@ -570,7 +570,7 @@ Declarar servicios, redes, volumen, healthchecks y dependencias, y validar el mo
   > **Salida esperada.** Compose debe mostrar el modelo normalizado sin errores. Las referencias `${...}` deben aparecer sustituidas por sus valores y los bind mounts deben conservar como destinos Linux `/var/lib/postgresql/data`, `/docker-entrypoint-initdb.d/init.sql` y `/etc/nginx/nginx.conf`.
   {: .lab-note .info .compact}
 
-- **Paso 24.** Lista únicamente los servicios detectados por Compose.
+- {% include step_label.html %} Lista únicamente los servicios detectados por Compose.
 
   ```bash
   docker compose config --services
@@ -583,7 +583,7 @@ Declarar servicios, redes, volumen, healthchecks y dependencias, y validar el mo
   > `proxy`
   {: .lab-note .info .compact}
 
-- **Paso 25.** Verifica la versión de Docker Compose vX utilizada por el ambiente.
+- {% include step_label.html %} Verifica la versión de Docker Compose vX utilizada por el ambiente.
 
   ```bash
   docker compose version
@@ -604,7 +604,7 @@ Crear toda la arquitectura con un solo comando y utilizar las herramientas de Co
 
 #### Tarea 7.1
 
-- **Paso 26.** Construye la imagen API y levanta todo el proyecto en segundo plano.
+- {% include step_label.html %} Construye la imagen API y levanta todo el proyecto en segundo plano.
 
   ```bash
   docker compose up -d --build
@@ -614,7 +614,7 @@ Crear toda la arquitectura con un solo comando y utilizar las herramientas de Co
   {: .lab-note .info .compact}
 
 
-- **Paso 27.** Consulta el estado de los servicios.
+- {% include step_label.html %} Consulta el estado de los servicios.
 
   ```bash
   docker compose ps
@@ -624,7 +624,7 @@ Crear toda la arquitectura con un solo comando y utilizar las herramientas de Co
   {: .lab-note .info .compact}
 
 
-- **Paso 28.** Muestra los últimos logs agregados de todos los servicios.
+- {% include step_label.html %} Muestra los últimos logs agregados de todos los servicios.
 
   ```bash
   docker compose logs --tail=20
@@ -633,7 +633,7 @@ Crear toda la arquitectura con un solo comando y utilizar las herramientas de Co
   > **Validación.** Debes poder distinguir líneas prefijadas por el nombre de cada servicio. PostgreSQL debe indicar que acepta conexiones y la API que escucha en el puerto 3000.
   {: .lab-note .info .compact}
 
-- **Paso 29.** Consulta únicamente los logs de la API.
+- {% include step_label.html %} Consulta únicamente los logs de la API.
 
   ```bash
   docker compose logs --tail=20 api
@@ -642,7 +642,7 @@ Crear toda la arquitectura con un solo comando y utilizar las herramientas de Co
   > **Salida esperada.** Debe aparecer el mensaje `API escuchando en http://localhost:3000`.
   {: .lab-note .info .compact}
 
-- **Paso 30.** Ejecuta una consulta SQL directamente dentro del servicio `db` utilizando `docker compose exec`.
+- {% include step_label.html %} Ejecuta una consulta SQL directamente dentro del servicio `db` utilizando `docker compose exec`.
 
   ```bash
   docker compose exec db \
@@ -653,7 +653,7 @@ Crear toda la arquitectura con un solo comando y utilizar las herramientas de Co
   > **Salida esperada.** Deben aparecer `Ada Lovelace` y `Grace Hopper`. Este `docker compose exec` no requiere protección MSYS porque no pasa rutas Linux del contenedor como argumentos de montaje.
   {: .lab-note .info .compact}
 
-- **Paso 31.** Revisa las redes y volúmenes creados automáticamente por el proyecto Compose.
+- {% include step_label.html %} Revisa las redes y volúmenes creados automáticamente por el proyecto Compose.
 
   ```bash
   docker network ls | grep -E 'lab6[-_]dockercompose'
@@ -663,7 +663,7 @@ Crear toda la arquitectura con un solo comando y utilizar las herramientas de Co
   > **Salida esperada.** Los nombres deben incluir el nombre del proyecto como prefijo. Dependiendo de la versión de Compose, algunos recursos pueden mostrarse con guiones o guiones bajos en el nombre generado; deben identificarse las redes `frontend-net`, `backend-net` y el volumen `db_data` pertenecientes al proyecto.
   {: .lab-note .info .compact}
 
-- **Paso 32.** Comprueba el health endpoint propio de Nginx.
+- {% include step_label.html %} Comprueba el health endpoint propio de Nginx.
 
   ```bash
   curl -s http://localhost:8080/health-proxy
@@ -673,7 +673,7 @@ Crear toda la arquitectura con un solo comando y utilizar las herramientas de Co
   {: .lab-note .info .compact}
 
 
-- **Paso 33.** Valida la cadena completa Nginx → API → PostgreSQL.
+- {% include step_label.html %} Valida la cadena completa Nginx → API → PostgreSQL.
 
   ```bash
   curl -s http://localhost:8080/health
@@ -682,7 +682,7 @@ Crear toda la arquitectura con un solo comando y utilizar las herramientas de Co
   > **Salida esperada.** Debe recibirse `{"status":"ok","db":"up"}`.
   {: .lab-note .info .compact}
 
-- **Paso 34.** Consulta los usuarios a través del único puerto publicado por el stack.
+- {% include step_label.html %} Consulta los usuarios a través del único puerto publicado por el stack.
 
   ```bash
   curl -s http://localhost:8080/usuarios
@@ -692,7 +692,7 @@ Crear toda la arquitectura con un solo comando y utilizar las herramientas de Co
   {: .lab-note .info .compact}
 
 
-- **Paso 35.** Registra un nuevo usuario a través de Nginx.
+- {% include step_label.html %} Registra un nuevo usuario a través de Nginx.
 
   ```bash
   curl -s -X POST http://localhost:8080/usuarios \
@@ -703,7 +703,7 @@ Crear toda la arquitectura con un solo comando y utilizar las herramientas de Co
   > **Salida esperada.** Debe devolverse un objeto JSON con el nuevo ID, `Ana` y `ana@example.com`.
   {: .lab-note .info .compact}
 
-- **Paso 36.** Verifica el registro desde PostgreSQL mediante Compose.
+- {% include step_label.html %} Verifica el registro desde PostgreSQL mediante Compose.
 
   ```bash
   docker compose exec db \
@@ -714,7 +714,7 @@ Crear toda la arquitectura con un solo comando y utilizar las herramientas de Co
   > **Resultado esperado.** La consulta debe mostrar ahora tres registros.
   {: .lab-note .info .compact}
 
-- **Paso 37.** Comprueba la instancia actual de la API a través del proxy.
+- {% include step_label.html %} Comprueba la instancia actual de la API a través del proxy.
 
   ```bash
   curl -s http://localhost:8080/instance
@@ -735,7 +735,7 @@ Crear una segunda réplica de la API, comprobar que Compose administra instancia
 
 #### Tarea 8.1
 
-- **Paso 38.** Escala el servicio API a dos réplicas.
+- {% include step_label.html %} Escala el servicio API a dos réplicas.
 
   ```bash
   docker compose up -d --scale api=2
@@ -744,7 +744,7 @@ Crear una segunda réplica de la API, comprobar que Compose administra instancia
   > **Nota.** El servicio no define `container_name`, por lo que Compose puede crear múltiples contenedores asociados al mismo servicio.
   {: .lab-note .info .compact}
 
-- **Paso 39.** Consulta las instancias del servicio API.
+- {% include step_label.html %} Consulta las instancias del servicio API.
 
   ```bash
   docker compose ps api
@@ -754,7 +754,7 @@ Crear una segunda réplica de la API, comprobar que Compose administra instancia
   {: .lab-note .info .compact}
 
 
-- **Paso 40.** Consulta el hostname de la primera réplica.
+- {% include step_label.html %} Consulta el hostname de la primera réplica.
 
   ```bash
   docker compose exec --index 1 api hostname
@@ -763,7 +763,7 @@ Crear una segunda réplica de la API, comprobar que Compose administra instancia
   > **Salida esperada.** Debe mostrarse el hostname del contenedor correspondiente al índice `1` del servicio `api`.
   {: .lab-note .info .compact}
 
-- **Paso 41.** Consulta el hostname de la segunda réplica.
+- {% include step_label.html %} Consulta el hostname de la segunda réplica.
 
   ```bash
   docker compose exec --index 2 api hostname
@@ -772,7 +772,7 @@ Crear una segunda réplica de la API, comprobar que Compose administra instancia
   > **Salida esperada.** Debe mostrarse el hostname del índice `2`, diferente al obtenido para la primera réplica. Esto confirma que Compose creó dos contenedores distintos.
   {: .lab-note .info .compact}
 
-- **Paso 42.** Consulta el estado general después del escalado.
+- {% include step_label.html %} Consulta el estado general después del escalado.
 
   ```bash
   docker compose ps
@@ -781,7 +781,7 @@ Crear una segunda réplica de la API, comprobar que Compose administra instancia
   > **Resultado esperado.** Deben existir dos réplicas de API junto con un único PostgreSQL y un único Nginx.
   {: .lab-note .info .compact}
 
-- **Paso 43.** Regresa el servicio API a una sola réplica para observar el escalado inverso.
+- {% include step_label.html %} Regresa el servicio API a una sola réplica para observar el escalado inverso.
 
   ```bash
   docker compose up -d --scale api=1
@@ -790,7 +790,7 @@ Crear una segunda réplica de la API, comprobar que Compose administra instancia
   > **Salida esperada.** Compose debe retirar una de las réplicas y conservar una sola instancia del servicio.
   {: .lab-note .info .compact}
 
-- **Paso 44.** Confirma el resultado final del escalado.
+- {% include step_label.html %} Confirma el resultado final del escalado.
 
   ```bash
   docker compose ps api
@@ -814,7 +814,7 @@ Utilizar Compose para eliminar los recursos administrados por el proyecto y comp
 
 #### Tarea 9.1
 
-- **Paso 45.** Revisa una última vez los servicios antes de eliminarlos.
+- {% include step_label.html %} Revisa una última vez los servicios antes de eliminarlos.
 
   ```bash
   docker compose ps
@@ -823,7 +823,7 @@ Utilizar Compose para eliminar los recursos administrados por el proyecto y comp
   > **Salida esperada.** Deben aparecer `db`, `api` y `proxy`.
   {: .lab-note .info .compact}
 
-- **Paso 46.** Elimina el stack y también el volumen declarado por el proyecto.
+- {% include step_label.html %} Elimina el stack y también el volumen declarado por el proyecto.
 
   ```bash
   docker compose down -v
@@ -836,7 +836,7 @@ Utilizar Compose para eliminar los recursos administrados por el proyecto y comp
   {: .lab-note .info .compact}
 
 
-- **Paso 47.** Verifica que el proyecto ya no aparezca como stack activo.
+- {% include step_label.html %} Verifica que el proyecto ya no aparezca como stack activo.
 
   ```bash
   docker compose ps
@@ -846,7 +846,7 @@ Utilizar Compose para eliminar los recursos administrados por el proyecto y comp
   > **Salida esperada.** `docker compose ps` no debe mostrar servicios del proyecto y `docker compose ls` no debe listar el proyecto actual como stack en ejecución.
   {: .lab-note .info .compact}
 
-- **Paso 48.** Confirma que las redes y el volumen administrados por Compose fueron eliminados.
+- {% include step_label.html %} Confirma que las redes y el volumen administrados por Compose fueron eliminados.
 
   ```bash
   docker network ls | grep -E 'lab6[-_]dockercompose' || echo "Redes del proyecto eliminadas"
@@ -856,7 +856,7 @@ Utilizar Compose para eliminar los recursos administrados por el proyecto y comp
   > **Salida esperada.** Deben mostrarse los mensajes de confirmación si ya no existen recursos con el prefijo del proyecto.
   {: .lab-note .info .compact}
 
-- **Paso 49.** Elimina únicamente la imagen personalizada construida para la API.
+- {% include step_label.html %} Elimina únicamente la imagen personalizada construida para la API.
 
   ```bash
   docker image rm api-agenda:1.0

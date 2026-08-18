@@ -45,15 +45,15 @@ Crear el directorio de trabajo y los archivos base de la aplicación, además de
 
 #### Tarea 1.1
 
-- **Paso 1.** Inicia sesión con el usuario asignado y confirma que **Docker Desktop** se encuentre iniciado. No es necesario utilizar una cuenta administrativa si Docker ya está correctamente configurado para el usuario.
+- {% include step_label.html %} Inicia sesión con el usuario asignado y confirma que **Docker Desktop** se encuentre iniciado. No es necesario utilizar una cuenta administrativa si Docker ya está correctamente configurado para el usuario.
 
-- **Paso 2.** Abre **Visual Studio Code (VS Code)** desde el Escritorio, el menú Inicio o el acceso disponible en el equipo. El editor se utilizará para crear el backend, frontend y Dockerfile de la práctica.
+- {% include step_label.html %} Abre **Visual Studio Code (VS Code)** desde el Escritorio, el menú Inicio o el acceso disponible en el equipo. El editor se utilizará para crear el backend, frontend y Dockerfile de la práctica.
 
-- **Paso 3.** Abre la terminal integrada mediante **View → Terminal**. Mantener la terminal dentro de VS Code facilita trabajar sobre la misma estructura de archivos que aparece en el explorador.
+- {% include step_label.html %} Abre la terminal integrada mediante **View → Terminal**. Mantener la terminal dentro de VS Code facilita trabajar sobre la misma estructura de archivos que aparece en el explorador.
 
-- **Paso 4.** Selecciona **Git Bash** como terminal activa. La sintaxis utilizada en los comandos de esta práctica está preparada para Bash.
+- {% include step_label.html %} Selecciona **Git Bash** como terminal activa. La sintaxis utilizada en los comandos de esta práctica está preparada para Bash.
 
-- **Paso 5.** Navega al directorio `dockerlabs` utilizado en las prácticas anteriores y valida la ruta actual.
+- {% include step_label.html %} Navega al directorio `dockerlabs` utilizado en las prácticas anteriores y valida la ruta actual.
 
   ```bash
   cd ~/Desktop/dockerlabs
@@ -63,7 +63,7 @@ Crear el directorio de trabajo y los archivos base de la aplicación, además de
   > **Salida esperada.** La ruta debe finalizar en `dockerlabs`. Si el Escritorio utiliza otra ubicación, ajusta únicamente el primer comando.
   {: .lab-note .info .compact}
 
-- **Paso 6.** Crea el directorio `lab4-dockervolumes`, entra en él y genera los subdirectorios que utilizará la aplicación.
+- {% include step_label.html %} Crea el directorio `lab4-dockervolumes`, entra en él y genera los subdirectorios que utilizará la aplicación.
 
   ```bash
   mkdir -p lab4-dockervolumes/{backend,frontend,data}
@@ -73,7 +73,7 @@ Crear el directorio de trabajo y los archivos base de la aplicación, además de
   > **Nota.** `backend` contendrá Node.js y SQLite, `frontend` almacenará la interfaz estática y `data` se utilizará únicamente durante la prueba local.
   {: .lab-note .info .compact}
 
-- **Paso 7.** Crea los archivos iniciales del proyecto y el Dockerfile.
+- {% include step_label.html %} Crea los archivos iniciales del proyecto y el Dockerfile.
 
   ```bash
   touch backend/package.json
@@ -83,7 +83,7 @@ Crear el directorio de trabajo y los archivos base de la aplicación, además de
   touch Dockerfile
   ```
 
-- **Paso 8.** Comprueba que la estructura básica coincida con la siguiente organización.
+- {% include step_label.html %} Comprueba que la estructura básica coincida con la siguiente organización.
 
   ```text
   lab4-dockervolumes/
@@ -97,7 +97,7 @@ Crear el directorio de trabajo y los archivos base de la aplicación, además de
   └── Dockerfile
   ```
 
-- **Paso 9.** Agrega el siguiente contenido a `.dockerignore`. Las dependencias de Node.js deben instalarse dentro de la imagen para el entorno Linux del contenedor y no copiarse desde Windows.
+- {% include step_label.html %} Agrega el siguiente contenido a `.dockerignore`. Las dependencias de Node.js deben instalarse dentro de la imagen para el entorno Linux del contenedor y no copiarse desde Windows.
 
   ```text
   backend/node_modules
@@ -116,7 +116,7 @@ Crear el directorio de trabajo y los archivos base de la aplicación, además de
   > **Importante.** Se excluye `data/` para evitar incorporar accidentalmente una base SQLite local dentro de la imagen. Los datos del contenedor se proporcionarán posteriormente mediante un montaje.
   {: .lab-note .important .compact}
 
-- **Paso 10.** Valida la estructura creada y el contenido de `.dockerignore`.
+- {% include step_label.html %} Valida la estructura creada y el contenido de `.dockerignore`.
 
   ```bash
   ls -la -R
@@ -138,7 +138,7 @@ Crear una API REST con Express y SQLite, inicializar automáticamente el esquema
 
 #### Tarea 2.1
 
-- **Paso 11.** Abre `backend/package.json` y agrega una definición mínima del proyecto. SQLite se utilizará mediante el módulo `node:sqlite` incluido en Node.js 24, por lo que no es necesario instalar paquetes SQLite externos ni compilar bindings nativos.
+- {% include step_label.html %} Abre `backend/package.json` y agrega una definición mínima del proyecto. SQLite se utilizará mediante el módulo `node:sqlite` incluido en Node.js 24, por lo que no es necesario instalar paquetes SQLite externos ni compilar bindings nativos.
 
   ```json
   {
@@ -158,7 +158,7 @@ Crear una API REST con Express y SQLite, inicializar automáticamente el esquema
   > **Nota.** La opción `--no-warnings` mantiene limpia la salida del laboratorio al utilizar `node:sqlite`. No modifica el funcionamiento de SQLite ni oculta errores de ejecución de la aplicación.
   {: .lab-note .info .compact}
 
-- **Paso 12.** Entra al directorio `backend`, elimina cualquier instalación anterior que pudiera conservar y genera nuevamente las dependencias y el archivo `package-lock.json`.
+- {% include step_label.html %} Entra al directorio `backend`, elimina cualquier instalación anterior que pudiera conservar y genera nuevamente las dependencias y el archivo `package-lock.json`.
 
   ```bash
   cd backend
@@ -169,7 +169,7 @@ Crear una API REST con Express y SQLite, inicializar automáticamente el esquema
   > **Salida esperada.** npm debe finalizar sin errores y crear `node_modules/` y `package-lock.json`. La instalación no debe ejecutar `node-gyp`, solicitar Python ni mostrar mensajes de auditoría o funding.
   {: .lab-note .info .compact}
 
-- **Paso 13.** Verifica los archivos resultantes y confirma que Express sea la única dependencia directa instalada por npm.
+- {% include step_label.html %} Verifica los archivos resultantes y confirma que Express sea la única dependencia directa instalada por npm.
 
   ```bash
   ls -la
@@ -179,7 +179,7 @@ Crear una API REST con Express y SQLite, inicializar automáticamente el esquema
   > **Salida esperada.** Deben aparecer `package.json`, `package-lock.json`, `server.js` y `node_modules/`. `npm ls --depth=0` debe mostrar `express@4.21.2` y no debe listar `sqlite3` ni `better-sqlite3`.
   {: .lab-note .info .compact}
 
-- **Paso 14.** Abre `server.js` y agrega el siguiente código. La variable `DB_DIR` permite utilizar `../data` durante la ejecución local y `/app/data` cuando la aplicación se ejecute dentro del contenedor.
+- {% include step_label.html %} Abre `server.js` y agrega el siguiente código. La variable `DB_DIR` permite utilizar `../data` durante la ejecución local y `/app/data` cuando la aplicación se ejecute dentro del contenedor.
 
   ```javascript
   const express = require('express');
@@ -311,7 +311,7 @@ Crear una API REST con Express y SQLite, inicializar automáticamente el esquema
   > **Nota.** El endpoint `/health` ejecuta una consulta real contra SQLite. Una respuesta satisfactoria confirma simultáneamente que Express está disponible y que la base de datos puede responder.
   {: .lab-note .info .compact}
 
-- **Paso 15.** Ejecuta la aplicación mediante el script definido en `package.json` para comprobar el backend antes de construir la imagen Docker.
+- {% include step_label.html %} Ejecuta la aplicación mediante el script definido en `package.json` para comprobar el backend antes de construir la imagen Docker.
 
   ```bash
   node server.js
@@ -320,7 +320,7 @@ Crear una API REST con Express y SQLite, inicializar automáticamente el esquema
   > **Salida esperada.** Deben aparecer mensajes similares a `SQLite conectado en .../data/contactos.db` y `Servidor escuchando en http://localhost:3000`, sin errores de bindings, `node-gyp`, Python ni advertencias de SQLite.
   {: .lab-note .info .compact}
 
-- **Paso 16.** Abre una segunda terminal Git Bash y valida los endpoints de salud y contactos mientras el servidor permanece en ejecución.
+- {% include step_label.html %} Abre una segunda terminal Git Bash y valida los endpoints de salud y contactos mientras el servidor permanece en ejecución.
 
   ```bash
   curl -s http://localhost:3000/health
@@ -333,9 +333,9 @@ Crear una API REST con Express y SQLite, inicializar automáticamente el esquema
   > **Salida esperada.** `/health` debe devolver `{"status":"ok","db":"up"}` y `/api/contactos` debe devolver `[]` si todavía no se han creado registros.
   {: .lab-note .info .compact}
 
-- **Paso 17.** Regresa a la terminal donde se ejecuta Node.js y presiona **CTRL + C** para detener la aplicación local.
+- {% include step_label.html %} Regresa a la terminal donde se ejecuta Node.js y presiona **CTRL + C** para detener la aplicación local.
 
-- **Paso 18.** Elimina la base SQLite creada durante la prueba local. Esto permite iniciar posteriormente la demostración Docker con almacenamiento vacío y distinguir los datos locales de los almacenados en el named volume.
+- {% include step_label.html %} Elimina la base SQLite creada durante la prueba local. Esto permite iniciar posteriormente la demostración Docker con almacenamiento vacío y distinguir los datos locales de los almacenados en el named volume.
 
   ```bash
   cd ..
@@ -357,7 +357,7 @@ Implementar una interfaz HTML sencilla que consuma la API, sanitice los valores 
 
 #### Tarea 3.1
 
-- **Paso 19.** Abre `frontend/index.html` y agrega el siguiente contenido. El frontend utiliza `fetch` para comunicarse con la API servida desde el mismo origen.
+- {% include step_label.html %} Abre `frontend/index.html` y agrega el siguiente contenido. El frontend utiliza `fetch` para comunicarse con la API servida desde el mismo origen.
 
   ```html
   <!DOCTYPE html>
@@ -515,14 +515,14 @@ Implementar una interfaz HTML sencilla que consuma la API, sanitice los valores 
   </html>
   ```
 
-- **Paso 20.** Ejecuta nuevamente la aplicación desde el directorio `backend` para validar que el frontend es servido correctamente.
+- {% include step_label.html %} Ejecuta nuevamente la aplicación desde el directorio `backend` para validar que el frontend es servido correctamente.
 
   ```bash
   cd backend
   node server.js
   ```
 
-- **Paso 21.** Abre Google Chrome y navega a la aplicación.
+- {% include step_label.html %} Abre Google Chrome y navega a la aplicación.
 
   ```text
   http://localhost:3000
@@ -531,12 +531,12 @@ Implementar una interfaz HTML sencilla que consuma la API, sanitice los valores 
   > **Salida esperada.** Debe mostrarse la interfaz **Agenda Persistente (SQLite + Docker)** con los campos Nombre y Teléfono, el botón Agregar y la tabla.
   {: .lab-note .info .compact}
 
-- **Paso 22.** Registra un contacto de prueba desde el navegador y comprueba que aparezca inmediatamente en la tabla.
+- {% include step_label.html %} Registra un contacto de prueba desde el navegador y comprueba que aparezca inmediatamente en la tabla.
 
   > **Resultado esperado.** La tabla debe mostrar un registro con ID, nombre, teléfono y botón Eliminar.
   {: .lab-note .info .compact}
 
-- **Paso 23.** Detén nuevamente el servidor con **CTRL + C** y elimina la base creada durante esta segunda prueba local.
+- {% include step_label.html %} Detén nuevamente el servidor con **CTRL + C** y elimina la base creada durante esta segunda prueba local.
 
   ```bash
   cd ..
@@ -558,7 +558,7 @@ Crear una imagen basada en Node.js 24 LTS, instalar dependencias reproducibles y
 
 #### Tarea 4.1
 
-- **Paso 24.** Abre `Dockerfile` desde la raíz de `lab4-dockervolumes` y agrega el siguiente contenido.
+- {% include step_label.html %} Abre `Dockerfile` desde la raíz de `lab4-dockervolumes` y agrega el siguiente contenido.
 
   ```dockerfile
   FROM node:24-bookworm-slim
@@ -592,7 +592,7 @@ Crear una imagen basada en Node.js 24 LTS, instalar dependencias reproducibles y
   > **Importante.** El Dockerfile no declara `VOLUME`. Los montajes se crearán explícitamente con `docker run --mount` para distinguir de forma clara named volumes y bind mounts.
   {: .lab-note .important .compact}
 
-- **Paso 25.** Construye la imagen utilizando la caché normal de Docker.
+- {% include step_label.html %} Construye la imagen utilizando la caché normal de Docker.
 
   ```bash
   docker build -t agenda-persistente .
@@ -601,7 +601,7 @@ Crear una imagen basada en Node.js 24 LTS, instalar dependencias reproducibles y
   > **Salida esperada.** BuildKit debe finalizar sin errores y crear `agenda-persistente:latest`. Durante `npm ci` no deben aparecer ejecuciones de `node-gyp`, solicitudes de Python ni errores de compilación de bindings nativos.
   {: .lab-note .info .compact}
 
-- **Paso 26.** Verifica que la imagen se encuentre disponible localmente.
+- {% include step_label.html %} Verifica que la imagen se encuentre disponible localmente.
 
   ```bash
   docker image ls agenda-persistente
@@ -622,7 +622,7 @@ Crear un volumen administrado por Docker, montarlo en `/app/data`, registrar inf
 
 #### Tarea 5.1
 
-- **Paso 27.** Crea el named volume `agenda_data` que almacenará la base SQLite independientemente del ciclo de vida del contenedor.
+- {% include step_label.html %} Crea el named volume `agenda_data` que almacenará la base SQLite independientemente del ciclo de vida del contenedor.
 
   ```bash
   docker volume create agenda_data
@@ -631,7 +631,7 @@ Crear un volumen administrado por Docker, montarlo en `/app/data`, registrar inf
   > **Salida esperada.** Docker debe devolver `agenda_data`.
   {: .lab-note .info .compact}
 
-- **Paso 28.** Lista e inspecciona el volumen para observar los metadatos administrados por Docker.
+- {% include step_label.html %} Lista e inspecciona el volumen para observar los metadatos administrados por Docker.
 
   ```bash
   docker volume ls
@@ -641,7 +641,7 @@ Crear un volumen administrado por Docker, montarlo en `/app/data`, registrar inf
   > **Validación.** Localiza los atributos `Name`, `Driver` y `Mountpoint`. Docker administra físicamente el volumen y la aplicación sólo necesita conocer la ruta `/app/data` dentro del contenedor.
   {: .lab-note .info .compact}
 
-- **Paso 29.** Ejecuta la aplicación montando `agenda_data` en `/app/data`. La sintaxis `--mount` declara explícitamente que se está utilizando un volumen Docker.
+- {% include step_label.html %} Ejecuta la aplicación montando `agenda_data` en `/app/data`. La sintaxis `--mount` declara explícitamente que se está utilizando un volumen Docker.
 
   ```bash
   MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL="*" docker run -d \
@@ -656,7 +656,7 @@ Crear un volumen administrado por Docker, montarlo en `/app/data`, registrar inf
   > **Salida esperada.** Docker debe devolver el identificador del contenedor y `agenda` debe aparecer en ejecución.
   {: .lab-note .info .compact}
 
-- **Paso 30.** Consulta el estado del contenedor inmediatamente después de iniciar. Durante los primeros segundos el healthcheck puede aparecer como `starting`.
+- {% include step_label.html %} Consulta el estado del contenedor inmediatamente después de iniciar. Durante los primeros segundos el healthcheck puede aparecer como `starting`.
 
   ```bash
   docker ps --filter name=agenda
@@ -665,7 +665,7 @@ Crear un volumen administrado por Docker, montarlo en `/app/data`, registrar inf
   > **Salida esperada.** Debe aparecer `agenda` con estado `Up`. El estado de salud puede cambiar de `health: starting` a `healthy` después de ejecutar correctamente el healthcheck.
   {: .lab-note .info .compact}
 
-- **Paso 31.** Espera unos segundos y consulta directamente el estado registrado por el `HEALTHCHECK`.
+- {% include step_label.html %} Espera unos segundos y consulta directamente el estado registrado por el `HEALTHCHECK`.
 
   {%raw%}
   ```bash
@@ -678,7 +678,7 @@ Crear un volumen administrado por Docker, montarlo en `/app/data`, registrar inf
   > **Salida esperada.** Debe mostrarse `healthy`. Si todavía aparece `starting`, espera unos segundos y repite el comando.
   {: .lab-note .info .compact}
 
-- **Paso 32.** Consulta los logs de la aplicación y confirma la ruta utilizada por SQLite dentro del contenedor.
+- {% include step_label.html %} Consulta los logs de la aplicación y confirma la ruta utilizada por SQLite dentro del contenedor.
 
   ```bash
   docker logs agenda
@@ -687,7 +687,7 @@ Crear un volumen administrado por Docker, montarlo en `/app/data`, registrar inf
   > **Salida esperada.** Deben aparecer mensajes similares a `SQLite conectado en /app/data/contactos.db` y `Servidor escuchando en http://localhost:3000`.
   {: .lab-note .info .compact}
 
-- **Paso 33.** Valida manualmente el endpoint de salud y la lista inicial de contactos.
+- {% include step_label.html %} Valida manualmente el endpoint de salud y la lista inicial de contactos.
 
   ```bash
   curl -s http://localhost:3000/health
@@ -700,7 +700,7 @@ Crear un volumen administrado por Docker, montarlo en `/app/data`, registrar inf
   > **Salida esperada.** `/health` debe devolver `{"status":"ok","db":"up"}` y la lista de contactos debe ser `[]` al comenzar con un volumen nuevo.
   {: .lab-note .info .compact}
 
-- **Paso 34.** Registra un contacto desde la línea de comandos para crear información que pueda utilizarse en la prueba de persistencia.
+- {% include step_label.html %} Registra un contacto desde la línea de comandos para crear información que pueda utilizarse en la prueba de persistencia.
 
   ```bash
   curl -s -X POST http://localhost:3000/api/contactos \
@@ -711,7 +711,7 @@ Crear un volumen administrado por Docker, montarlo en `/app/data`, registrar inf
   > **Salida esperada.** Debe recibirse un JSON con `id`, `nombre` y `telefono`, normalmente utilizando `1` como primer identificador del volumen nuevo.
   {: .lab-note .info .compact}
 
-- **Paso 35.** Abre la aplicación en Google Chrome y registra al menos un segundo contacto desde la interfaz.
+- {% include step_label.html %} Abre la aplicación en Google Chrome y registra al menos un segundo contacto desde la interfaz.
 
   ```text
   http://localhost:3000
@@ -720,7 +720,7 @@ Crear un volumen administrado por Docker, montarlo en `/app/data`, registrar inf
   > **Resultado esperado.** La tabla debe mostrar el contacto registrado mediante CLI y cualquier contacto adicional capturado desde el navegador.
   {: .lab-note .info .compact}
 
-- **Paso 36.** Comprueba físicamente que SQLite creó su archivo dentro de la ruta montada.
+- {% include step_label.html %} Comprueba físicamente que SQLite creó su archivo dentro de la ruta montada.
 
   ```bash
   MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL="*" docker exec agenda ls -lh /app/data
@@ -729,7 +729,7 @@ Crear un volumen administrado por Docker, montarlo en `/app/data`, registrar inf
   > **Salida esperada.** Debe existir `/app/data/contactos.db` con un tamaño mayor que cero.
   {: .lab-note .info .compact}
 
-- **Paso 37.** Inspecciona los montajes asociados al contenedor y localiza el named volume.
+- {% include step_label.html %} Inspecciona los montajes asociados al contenedor y localiza el named volume.
 
   {%raw%}
   ```bash
@@ -742,7 +742,7 @@ Crear un volumen administrado por Docker, montarlo en `/app/data`, registrar inf
   > **Salida esperada.** Debe mostrarse una línea equivalente a `volume agenda_data /app/data`.
   {: .lab-note .info .compact}
 
-- **Paso 38.** Elimina el contenedor para demostrar que el volumen posee un ciclo de vida independiente.
+- {% include step_label.html %} Elimina el contenedor para demostrar que el volumen posee un ciclo de vida independiente.
 
   ```bash
   docker rm -f agenda
@@ -751,7 +751,7 @@ Crear un volumen administrado por Docker, montarlo en `/app/data`, registrar inf
   > **Salida esperada.** Docker debe devolver `agenda`.
   {: .lab-note .info .compact}
 
-- **Paso 39.** Confirma que el contenedor dejó de existir pero que `agenda_data` continúa disponible.
+- {% include step_label.html %} Confirma que el contenedor dejó de existir pero que `agenda_data` continúa disponible.
 
   ```bash
   docker ps -a --filter name=agenda
@@ -761,7 +761,7 @@ Crear un volumen administrado por Docker, montarlo en `/app/data`, registrar inf
   > **Resultado esperado.** No debe aparecer el contenedor `agenda`, pero el volumen `agenda_data` debe seguir listado.
   {: .lab-note .important .compact}
 
-- **Paso 40.** Crea un nuevo contenedor utilizando exactamente el mismo volumen.
+- {% include step_label.html %} Crea un nuevo contenedor utilizando exactamente el mismo volumen.
 
   ```bash
   MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL="*" docker run -d \
@@ -773,7 +773,7 @@ Crear un volumen administrado por Docker, montarlo en `/app/data`, registrar inf
     agenda-persistente
   ```
 
-- **Paso 41.** Consulta nuevamente la API para verificar que los contactos sobrevivieron a la eliminación del primer contenedor.
+- {% include step_label.html %} Consulta nuevamente la API para verificar que los contactos sobrevivieron a la eliminación del primer contenedor.
 
   ```bash
   curl -s http://localhost:3000/api/contactos
@@ -782,7 +782,7 @@ Crear un volumen administrado por Docker, montarlo en `/app/data`, registrar inf
   > **Salida esperada.** Deben aparecer los contactos registrados anteriormente. Esto demuestra que los datos pertenecen al volumen `agenda_data` y no al contenedor eliminado.
   {: .lab-note .important .compact}
 
-- **Paso 42.** Comprueba también la persistencia desde el navegador.
+- {% include step_label.html %} Comprueba también la persistencia desde el navegador.
 
   ```text
   http://localhost:3000
@@ -803,7 +803,7 @@ Montar el directorio `frontend` del host directamente sobre `/app/frontend` para
 
 #### Tarea 6.1
 
-- **Paso 43.** Elimina el contenedor actual, pero conserva `agenda_data`. Los contactos continuarán almacenados en el volumen mientras se prepara el contenedor de desarrollo.
+- {% include step_label.html %} Elimina el contenedor actual, pero conserva `agenda_data`. Los contactos continuarán almacenados en el volumen mientras se prepara el contenedor de desarrollo.
 
   ```bash
   docker rm -f agenda
@@ -812,7 +812,7 @@ Montar el directorio `frontend` del host directamente sobre `/app/frontend` para
   > **Salida esperada.** Docker debe devolver `agenda`; el volumen no debe eliminarse.
   {: .lab-note .info .compact}
 
-- **Paso 44.** Ejecuta un nuevo contenedor combinando un **bind mount** para el frontend y el **named volume** existente para SQLite. Esta combinación permite editar archivos desde el host sin perder los datos persistentes.
+- {% include step_label.html %} Ejecuta un nuevo contenedor combinando un **bind mount** para el frontend y el **named volume** existente para SQLite. Esta combinación permite editar archivos desde el host sin perder los datos persistentes.
 
   ```bash
   MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL="*" docker run -d \
@@ -831,7 +831,7 @@ Montar el directorio `frontend` del host directamente sobre `/app/frontend` para
   > **Nota para Git Bash.** Si el entorno transforma incorrectamente rutas y Docker rechaza el montaje, ejecuta el mismo comando precedido por `MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL="*"`.
   {: .lab-note .info .compact}
 
-- **Paso 45.** Inspecciona los mounts del contenedor para observar los dos tipos utilizados simultáneamente.
+- {% include step_label.html %} Inspecciona los mounts del contenedor para observar los dos tipos utilizados simultáneamente.
 
   {%raw%}
   ```bash
@@ -844,12 +844,12 @@ Montar el directorio `frontend` del host directamente sobre `/app/frontend` para
   > **Salida esperada.** Deben aparecer dos líneas: una de tipo `bind` dirigida a `/app/frontend` y otra de tipo `volume` dirigida a `/app/data`.
   {: .lab-note .info .compact}
 
-- **Paso 46.** Abre `frontend/index.html` en VS Code y modifica únicamente el texto del elemento `<h1>`. Por ejemplo, cambia el encabezado por `Agenda Persistente - Desarrollo`.
+- {% include step_label.html %} Abre `frontend/index.html` en VS Code y modifica únicamente el texto del elemento `<h1>`. Por ejemplo, cambia el encabezado por `Agenda Persistente - Desarrollo`.
 
   > **Importante.** No necesitas reconstruir la imagen porque Express lee los archivos estáticos directamente desde el directorio que ahora está enlazado al host.
   {: .lab-note .important .compact}
 
-- **Paso 47.** Abre o actualiza la aplicación en Google Chrome utilizando el puerto asignado al contenedor de desarrollo.
+- {% include step_label.html %} Abre o actualiza la aplicación en Google Chrome utilizando el puerto asignado al contenedor de desarrollo.
 
   ```text
   http://localhost:3001
@@ -858,12 +858,12 @@ Montar el directorio `frontend` del host directamente sobre `/app/frontend` para
   > **Salida esperada.** El nuevo título debe aparecer inmediatamente después de actualizar el navegador, sin ejecutar `docker build`.
   {: .lab-note .info .compact}
 
-- **Paso 48.** Comprueba que los contactos creados durante la prueba del named volume continúan disponibles aunque el frontend provenga ahora de un bind mount.
+- {% include step_label.html %} Comprueba que los contactos creados durante la prueba del named volume continúan disponibles aunque el frontend provenga ahora de un bind mount.
 
   > **Resultado esperado.** La tabla debe conservar los contactos existentes porque `/app/data` sigue asociado al named volume `agenda_data`.
   {: .lab-note .info .compact}
 
-- **Paso 49.** Revisa la siguiente comparación para consolidar la diferencia entre los dos mecanismos utilizados.
+- {% include step_label.html %} Revisa la siguiente comparación para consolidar la diferencia entre los dos mecanismos utilizados.
 
   <table class="lab-table">
     <thead>
@@ -914,7 +914,7 @@ Eliminar de manera controlada los recursos creados durante la práctica, observa
 
 #### Tarea 7.1
 
-- **Paso 50.** Elimina el contenedor de desarrollo para liberar el puerto y desmontar tanto el bind mount como el named volume.
+- {% include step_label.html %} Elimina el contenedor de desarrollo para liberar el puerto y desmontar tanto el bind mount como el named volume.
 
   ```bash
   docker rm -f agenda-dev
@@ -923,7 +923,7 @@ Eliminar de manera controlada los recursos creados durante la práctica, observa
   > **Salida esperada.** Docker debe devolver `agenda-dev`.
   {: .lab-note .info .compact}
 
-- **Paso 51.** Comprueba que el volumen continúa existiendo aunque ya no haya un contenedor utilizando sus datos.
+- {% include step_label.html %} Comprueba que el volumen continúa existiendo aunque ya no haya un contenedor utilizando sus datos.
 
   ```bash
   docker volume ls --filter name=agenda_data
@@ -933,7 +933,7 @@ Eliminar de manera controlada los recursos creados durante la práctica, observa
   > **Resultado esperado.** `agenda_data` debe continuar disponible y su información de inspección debe seguir mostrando el volumen administrado por Docker.
   {: .lab-note .info .compact}
 
-- **Paso 52.** Antes de eliminar el volumen, utiliza un contenedor temporal para confirmar que el archivo SQLite todavía existe dentro del almacenamiento persistente.
+- {% include step_label.html %} Antes de eliminar el volumen, utiliza un contenedor temporal para confirmar que el archivo SQLite todavía existe dentro del almacenamiento persistente.
 
   ```bash
   MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL="*" docker run --rm \
@@ -945,7 +945,7 @@ Eliminar de manera controlada los recursos creados durante la práctica, observa
   > **Salida esperada.** Debe aparecer `contactos.db`. El contenedor temporal se eliminará automáticamente al finalizar debido a `--rm`, pero `agenda_data` permanecerá intacto.
   {: .lab-note .info .compact}
 
-- **Paso 53.** Elimina el named volume únicamente después de confirmar que ya no necesitas los datos de la práctica.
+- {% include step_label.html %} Elimina el named volume únicamente después de confirmar que ya no necesitas los datos de la práctica.
 
   ```bash
   docker volume rm agenda_data
@@ -957,7 +957,7 @@ Eliminar de manera controlada los recursos creados durante la práctica, observa
   > **Salida esperada.** Docker debe devolver `agenda_data`.
   {: .lab-note .info .compact}
 
-- **Paso 54.** Verifica que no permanezcan contenedores ni el volumen utilizado durante la práctica.
+- {% include step_label.html %} Verifica que no permanezcan contenedores ni el volumen utilizado durante la práctica.
 
   ```bash
   docker ps -a --filter name=agenda

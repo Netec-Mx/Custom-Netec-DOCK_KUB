@@ -54,18 +54,18 @@ Preparar los directorios y archivos que representarán los tres componentes de l
 
 #### Tarea 1.1
 
-- **Paso 1.** Inicia sesión con el usuario asignado y confirma que **Docker Desktop** esté ejecutándose correctamente.
+- {% include step_label.html %} Inicia sesión con el usuario asignado y confirma que **Docker Desktop** esté ejecutándose correctamente.
 
-- **Paso 2.** Abre **Visual Studio Code (VS Code)** desde el Escritorio, el menú Inicio o el acceso disponible en el equipo.
+- {% include step_label.html %} Abre **Visual Studio Code (VS Code)** desde el Escritorio, el menú Inicio o el acceso disponible en el equipo.
 
-- **Paso 3.** Abre la terminal integrada mediante **View → Terminal**.
+- {% include step_label.html %} Abre la terminal integrada mediante **View → Terminal**.
 
-- **Paso 4.** Selecciona **Git Bash** como shell activo para mantener consistencia con las prácticas anteriores. Los comandos que utilizan rutas internas Linux en montajes ya incluyen la protección necesaria para evitar que MSYS transforme `/var/lib/...`, `/docker-entrypoint-initdb.d/...` o `/etc/nginx/...` en rutas de Windows.
+- {% include step_label.html %} Selecciona **Git Bash** como shell activo para mantener consistencia con las prácticas anteriores. Los comandos que utilizan rutas internas Linux en montajes ya incluyen la protección necesaria para evitar que MSYS transforme `/var/lib/...`, `/docker-entrypoint-initdb.d/...` o `/etc/nginx/...` en rutas de Windows.
 
   > **Importante.** En los comandos con bind mounts se utilizará `$(pwd -W)` para obtener una ruta Windows válida del directorio actual, mientras `MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL="*"` protege las rutas Linux que pertenecen al contenedor.
   {: .lab-note .important .compact}
 
-- **Paso 5.** Navega al directorio `dockerlabs` y valida la ruta actual.
+- {% include step_label.html %} Navega al directorio `dockerlabs` y valida la ruta actual.
 
   ```bash
   cd ~/Desktop/dockerlabs
@@ -75,14 +75,14 @@ Preparar los directorios y archivos que representarán los tres componentes de l
   > **Salida esperada.** La ruta debe finalizar en `dockerlabs`. Si el Escritorio utiliza otra ubicación, ajusta únicamente el primer comando.
   {: .lab-note .info .compact}
 
-- **Paso 6.** Crea el directorio de la práctica y entra en él.
+- {% include step_label.html %} Crea el directorio de la práctica y entra en él.
 
   ```bash
   mkdir -p lab5-dockernetworks/{api,db,proxy}
   cd lab5-dockernetworks
   ```
 
-- **Paso 7.** Crea los archivos base necesarios para la API, el script SQL, Nginx y la imagen personalizada.
+- {% include step_label.html %} Crea los archivos base necesarios para la API, el script SQL, Nginx y la imagen personalizada.
 
   ```bash
   touch api/package.json
@@ -93,7 +93,7 @@ Preparar los directorios y archivos que representarán los tres componentes de l
   touch .dockerignore
   ```
 
-- **Paso 8.** Verifica que la estructura del proyecto coincida con la siguiente organización.
+- {% include step_label.html %} Verifica que la estructura del proyecto coincida con la siguiente organización.
 
   ```text
   lab5-dockernetworks/
@@ -108,7 +108,7 @@ Preparar los directorios y archivos que representarán los tres componentes de l
   └── .dockerignore
   ```
 
-- **Paso 9.** Agrega el siguiente contenido a `.dockerignore`.
+- {% include step_label.html %} Agrega el siguiente contenido a `.dockerignore`.
 
   ```text
   api/node_modules
@@ -122,7 +122,7 @@ Preparar los directorios y archivos que representarán los tres componentes de l
   npm-debug.log*
   ```
 
-- **Paso 10.** Valida la estructura completa y las reglas de exclusión.
+- {% include step_label.html %} Valida la estructura completa y las reglas de exclusión.
 
   ```bash
   ls -la -R
@@ -144,7 +144,7 @@ Crear el script SQL que PostgreSQL ejecutará al inicializar por primera vez su 
 
 #### Tarea 2.1
 
-- **Paso 11.** Abre `db/init.sql` y agrega el siguiente contenido. La base `agenda` será creada mediante la variable `POSTGRES_DB`, por lo que el script sólo necesita crear los objetos dentro de esa base.
+- {% include step_label.html %} Abre `db/init.sql` y agrega el siguiente contenido. La base `agenda` será creada mediante la variable `POSTGRES_DB`, por lo que el script sólo necesita crear los objetos dentro de esa base.
 
   ```sql
   CREATE TABLE IF NOT EXISTS usuarios (
@@ -162,7 +162,7 @@ Crear el script SQL que PostgreSQL ejecutará al inicializar por primera vez su 
   > **Nota.** Los archivos de `/docker-entrypoint-initdb.d` se ejecutan cuando PostgreSQL inicializa por primera vez un directorio de datos vacío. Si reutilizas un volumen ya inicializado, modificar `init.sql` no volverá a ejecutar automáticamente el script.
   {: .lab-note .info .compact}
 
-- **Paso 12.** Revisa el archivo para confirmar que no existan errores de escritura.
+- {% include step_label.html %} Revisa el archivo para confirmar que no existan errores de escritura.
 
   ```bash
   cat db/init.sql
@@ -183,7 +183,7 @@ Crear una API Express que utilice `pg.Pool` para comunicarse con PostgreSQL medi
 
 #### Tarea 3.1
 
-- **Paso 13.** Abre `api/package.json` y agrega una definición mínima del proyecto.
+- {% include step_label.html %} Abre `api/package.json` y agrega una definición mínima del proyecto.
 
   ```json
   {
@@ -198,7 +198,7 @@ Crear una API Express que utilice `pg.Pool` para comunicarse con PostgreSQL medi
   }
   ```
 
-- **Paso 14.** Instala Express y el cliente PostgreSQL desde el directorio `api`.
+- {% include step_label.html %} Instala Express y el cliente PostgreSQL desde el directorio `api`.
 
   ```bash
   cd api
@@ -208,7 +208,7 @@ Crear una API Express que utilice `pg.Pool` para comunicarse con PostgreSQL medi
   > **Salida esperada.** npm debe finalizar sin errores, crear `node_modules/` y generar `package-lock.json`. Las opciones `--no-audit --no-fund` evitan mensajes adicionales de auditoría y financiamiento durante el laboratorio; no modifican las dependencias instaladas.
   {: .lab-note .info .compact}
 
-- **Paso 15.** Comprueba los archivos creados durante la instalación.
+- {% include step_label.html %} Comprueba los archivos creados durante la instalación.
 
   ```bash
   ls -la
@@ -217,7 +217,7 @@ Crear una API Express que utilice `pg.Pool` para comunicarse con PostgreSQL medi
   > **Salida esperada.** Deben aparecer `package.json`, `package-lock.json`, `server.js` y `node_modules/`.
   {: .lab-note .info .compact}
 
-- **Paso 16.** Abre `server.js` y agrega el siguiente código.
+- {% include step_label.html %} Abre `server.js` y agrega el siguiente código.
 
   ```javascript
   import express from 'express';
@@ -314,7 +314,7 @@ Crear una API Express que utilice `pg.Pool` para comunicarse con PostgreSQL medi
   > **Nota.** El valor predeterminado de `DB_HOST` es `db`, porque ese será el nombre del contenedor PostgreSQL dentro de `backend-net`. Docker resolverá ese nombre mediante DNS interno.
   {: .lab-note .info .compact}
 
-- **Paso 17.** Regresa a la raíz de la práctica.
+- {% include step_label.html %} Regresa a la raíz de la práctica.
 
   ```bash
   cd ..
@@ -332,7 +332,7 @@ Crear una imagen basada en Node.js 24 LTS e incorporar un `HEALTHCHECK` que comp
 
 #### Tarea 4.1
 
-- **Paso 18.** Abre `Dockerfile.api` y agrega el siguiente contenido.
+- {% include step_label.html %} Abre `Dockerfile.api` y agrega el siguiente contenido.
 
   ```dockerfile
   FROM node:24-alpine
@@ -358,7 +358,7 @@ Crear una imagen basada en Node.js 24 LTS e incorporar un `HEALTHCHECK` que comp
   > **Nota.** El healthcheck utiliza `fetch` disponible en Node.js 24, por lo que no es necesario instalar `curl` dentro de la imagen.
   {: .lab-note .info .compact}
 
-- **Paso 19.** Construye la imagen personalizada de la API desde la raíz del proyecto.
+- {% include step_label.html %} Construye la imagen personalizada de la API desde la raíz del proyecto.
 
   ```bash
   docker build -f Dockerfile.api -t api-agenda .
@@ -367,7 +367,7 @@ Crear una imagen basada en Node.js 24 LTS e incorporar un `HEALTHCHECK` que comp
   > **Salida esperada.** BuildKit debe finalizar sin errores y crear `api-agenda:latest`. La instalación debe utilizar el `package-lock.json` existente mediante `npm ci` y no debe requerir herramientas de compilación adicionales.
   {: .lab-note .info .compact}
 
-- **Paso 20.** Verifica que la imagen se encuentre disponible.
+- {% include step_label.html %} Verifica que la imagen se encuentre disponible.
 
   ```bash
   docker image ls api-agenda
@@ -388,7 +388,7 @@ Crear `backend-net` y `frontend-net`, inspeccionar su configuración y ejecutar 
 
 #### Tarea 5.1
 
-- **Paso 21.** Crea las dos redes bridge definidas por el usuario.
+- {% include step_label.html %} Crea las dos redes bridge definidas por el usuario.
 
   ```bash
   docker network create backend-net
@@ -398,7 +398,7 @@ Crear `backend-net` y `frontend-net`, inspeccionar su configuración y ejecutar 
   > **Salida esperada.** Docker debe devolver un identificador para cada red.
   {: .lab-note .info .compact}
 
-- **Paso 22.** Lista las redes y confirma que ambas utilizan el driver `bridge`.
+- {% include step_label.html %} Lista las redes y confirma que ambas utilizan el driver `bridge`.
 
   ```bash
   docker network ls | grep -E 'backend-net|frontend-net'
@@ -407,7 +407,7 @@ Crear `backend-net` y `frontend-net`, inspeccionar su configuración y ejecutar 
   > **Salida esperada.** Deben aparecer `backend-net` y `frontend-net` con driver `bridge`.
   {: .lab-note .info .compact}
 
-- **Paso 23.** Inspecciona `backend-net` antes de agregar contenedores.
+- {% include step_label.html %} Inspecciona `backend-net` antes de agregar contenedores.
 
   ```bash
   docker network inspect backend-net
@@ -416,7 +416,7 @@ Crear `backend-net` y `frontend-net`, inspeccionar su configuración y ejecutar 
   > **Validación.** Identifica los atributos `Driver`, `IPAM`, `Subnet` y `Gateway`. La sección `Containers` debe estar inicialmente vacía.
   {: .lab-note .info .compact}
 
-- **Paso 24.** Crea un named volume para almacenar los datos de PostgreSQL independientemente del ciclo de vida del contenedor.
+- {% include step_label.html %} Crea un named volume para almacenar los datos de PostgreSQL independientemente del ciclo de vida del contenedor.
 
   ```bash
   docker volume create pg_data
@@ -425,7 +425,7 @@ Crear `backend-net` y `frontend-net`, inspeccionar su configuración y ejecutar 
   > **Salida esperada.** Docker debe devolver `pg_data`.
   {: .lab-note .info .compact}
 
-- **Paso 25.** Ejecuta PostgreSQL únicamente en `backend-net`, sin publicar el puerto 5432 hacia el host.
+- {% include step_label.html %} Ejecuta PostgreSQL únicamente en `backend-net`, sin publicar el puerto 5432 hacia el host.
 
   ```bash
   MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL="*" docker run -d \
@@ -449,7 +449,7 @@ Crear `backend-net` y `frontend-net`, inspeccionar su configuración y ejecutar 
   > **Importante para Git Bash.** El comando ya incorpora la protección contra conversión de rutas de MSYS. `$(pwd -W)` entrega la ruta Windows del archivo `db/init.sql`, mientras que el prefijo evita que Docker reciba destinos incorrectos como `C:/Program Files/Git/var/lib/postgresql/data`.
   {: .lab-note .important .compact}
 
-- **Paso 26.** Revisa el estado de PostgreSQL mientras termina su inicialización.
+- {% include step_label.html %} Revisa el estado de PostgreSQL mientras termina su inicialización.
 
   {% raw %}
   ```bash
@@ -460,7 +460,7 @@ Crear `backend-net` y `frontend-net`, inspeccionar su configuración y ejecutar 
   > **Salida esperada.** `db` debe aparecer conectado únicamente a `backend-net`. En `PORTS` puede mostrarse `5432/tcp`, pero no debe existir una publicación como `0.0.0.0:5432->5432/tcp`.
   {: .lab-note .info .compact}
 
-- **Paso 27.** Consulta directamente el estado de salud de PostgreSQL.
+- {% include step_label.html %} Consulta directamente el estado de salud de PostgreSQL.
 
   {% raw %}
   ```bash
@@ -473,7 +473,7 @@ Crear `backend-net` y `frontend-net`, inspeccionar su configuración y ejecutar 
   > **Salida esperada.** Debe mostrarse `healthy`. Si todavía aparece `starting`, espera unos segundos y repite el comando.
   {: .lab-note .info .compact}
 
-- **Paso 28.** Revisa los últimos logs de PostgreSQL para confirmar que finalizó la inicialización.
+- {% include step_label.html %} Revisa los últimos logs de PostgreSQL para confirmar que finalizó la inicialización.
 
   ```bash
   docker logs --tail=30 db
@@ -494,7 +494,7 @@ Ejecutar la API en `backend-net`, comprobar que Docker resuelve el nombre `db`, 
 
 #### Tarea 6.1
 
-- **Paso 29.** Ejecuta la API en `backend-net` utilizando el nombre `db` como host PostgreSQL.
+- {% include step_label.html %} Ejecuta la API en `backend-net` utilizando el nombre `db` como host PostgreSQL.
 
   ```bash
   docker run -d \
@@ -511,7 +511,7 @@ Ejecutar la API en `backend-net`, comprobar que Docker resuelve el nombre `db`, 
   > **Salida esperada.** Docker debe devolver el identificador del contenedor `api`. No se publica el puerto 3000 al host.
   {: .lab-note .info .compact}
 
-- **Paso 30.** Verifica que `db` y `api` estén conectados a la misma red privada.
+- {% include step_label.html %} Verifica que `db` y `api` estén conectados a la misma red privada.
 
   {% raw %}
   ```bash
@@ -522,7 +522,7 @@ Ejecutar la API en `backend-net`, comprobar que Docker resuelve el nombre `db`, 
   > **Salida esperada.** Tanto `db` como `api` deben mostrar `backend-net`. Ninguno debe publicar puertos hacia el host.
   {: .lab-note .info .compact}
 
-- **Paso 31.** Consulta el estado del `HEALTHCHECK` de la API.
+- {% include step_label.html %} Consulta el estado del `HEALTHCHECK` de la API.
 
   {% raw %}
   ```bash
@@ -535,7 +535,7 @@ Ejecutar la API en `backend-net`, comprobar que Docker resuelve el nombre `db`, 
   > **Salida esperada.** Debe mostrarse `healthy`. Esto confirma que la API puede consultar PostgreSQL mediante `db`.
   {: .lab-note .info .compact}
 
-- **Paso 32.** Utiliza un contenedor BusyBox temporal para comprobar la resolución DNS de `api` y `db` dentro de `backend-net`.
+- {% include step_label.html %} Utiliza un contenedor BusyBox temporal para comprobar la resolución DNS de `api` y `db` dentro de `backend-net`.
 
   ```bash
   docker run --rm \
@@ -547,7 +547,7 @@ Ejecutar la API en `backend-net`, comprobar que Docker resuelve el nombre `db`, 
   > **Salida esperada.** Ambos nombres deben resolverse a direcciones IP internas. Esas IP pueden cambiar al recrear los contenedores, por lo que no deben utilizarse directamente en la configuración.
   {: .lab-note .info .compact}
 
-- **Paso 33.** Consulta el endpoint `/health` desde un contenedor temporal que comparte `backend-net`.
+- {% include step_label.html %} Consulta el endpoint `/health` desde un contenedor temporal que comparte `backend-net`.
 
   ```bash
   docker run --rm \
@@ -559,7 +559,7 @@ Ejecutar la API en `backend-net`, comprobar que Docker resuelve el nombre `db`, 
   > **Salida esperada.** Debe recibirse `{"status":"ok","db":"up"}`.
   {: .lab-note .info .compact}
 
-- **Paso 34.** Consulta los usuarios iniciales cargados por `init.sql`.
+- {% include step_label.html %} Consulta los usuarios iniciales cargados por `init.sql`.
 
   ```bash
   docker run --rm \
@@ -571,7 +571,7 @@ Ejecutar la API en `backend-net`, comprobar que Docker resuelve el nombre `db`, 
   > **Salida esperada.** La respuesta debe incluir al menos a `Ada Lovelace` y `Grace Hopper`.
   {: .lab-note .info .compact}
 
-- **Paso 35.** Registra un tercer usuario para confirmar que la API puede escribir en PostgreSQL.
+- {% include step_label.html %} Registra un tercer usuario para confirmar que la API puede escribir en PostgreSQL.
 
   ```bash
   docker run --rm \
@@ -585,7 +585,7 @@ Ejecutar la API en `backend-net`, comprobar que Docker resuelve el nombre `db`, 
   > **Salida esperada.** Debe recibirse un objeto JSON con `id`, `nombre` y `email` del usuario recién creado.
   {: .lab-note .info .compact}
 
-- **Paso 36.** Consulta nuevamente la lista.
+- {% include step_label.html %} Consulta nuevamente la lista.
 
   ```bash
   docker run --rm \
@@ -609,7 +609,7 @@ Preparar Nginx como único punto de entrada publicado hacia el host y conectarlo
 
 #### Tarea 7.1
 
-- **Paso 37.** Abre `proxy/nginx.conf` y agrega la siguiente configuración.
+- {% include step_label.html %} Abre `proxy/nginx.conf` y agrega la siguiente configuración.
 
   ```nginx
   events {}
@@ -639,7 +639,7 @@ Preparar Nginx como único punto de entrada publicado hacia el host y conectarlo
   > **Nota.** `/proxy-health` comprueba únicamente Nginx. En cambio `/health`, cuando se accede a través del proxy, valida la cadena completa `Nginx → API → PostgreSQL`.
   {: .lab-note .info .compact}
 
-- **Paso 38.** Crea el contenedor Nginx sin iniciarlo todavía. Se conecta inicialmente a `frontend-net` y publica el puerto 8080.
+- {% include step_label.html %} Crea el contenedor Nginx sin iniciarlo todavía. Se conecta inicialmente a `frontend-net` y publica el puerto 8080.
 
   ```bash
   MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL="*" docker create \
@@ -656,7 +656,7 @@ Preparar Nginx como único punto de entrada publicado hacia el host y conectarlo
   > **Importante para Git Bash.** El comando ya utiliza `$(pwd -W)` para el archivo del host y desactiva la conversión automática de MSYS para proteger `/etc/nginx/nginx.conf`, por lo que no es necesario modificarlo ni agregar un prefijo adicional.
   {: .lab-note .important .compact}
 
-- **Paso 39.** Conecta el contenedor `proxy` también a `backend-net` antes de iniciarlo.
+- {% include step_label.html %} Conecta el contenedor `proxy` también a `backend-net` antes de iniciarlo.
 
   ```bash
   docker network connect backend-net proxy
@@ -665,7 +665,7 @@ Preparar Nginx como único punto de entrada publicado hacia el host y conectarlo
   > **Nota.** Nginx necesita pertenecer a `backend-net` cuando carga su configuración para poder resolver el upstream `api`.
   {: .lab-note .info .compact}
 
-- **Paso 40.** Inicia Nginx ahora que ya pertenece a ambas redes.
+- {% include step_label.html %} Inicia Nginx ahora que ya pertenece a ambas redes.
 
   ```bash
   docker start proxy
@@ -674,7 +674,7 @@ Preparar Nginx como único punto de entrada publicado hacia el host y conectarlo
   > **Salida esperada.** Docker debe devolver `proxy`.
   {: .lab-note .info .compact}
 
-- **Paso 41.** Comprueba las redes y puertos de los tres contenedores.
+- {% include step_label.html %} Comprueba las redes y puertos de los tres contenedores.
 
   {% raw %}
   ```bash
@@ -689,7 +689,7 @@ Preparar Nginx como único punto de entrada publicado hacia el host y conectarlo
   > - sólo `proxy` debe publicar un puerto del host: `8080->80`
   {: .lab-note .info .compact}
 
-- **Paso 42.** Inspecciona `backend-net`.
+- {% include step_label.html %} Inspecciona `backend-net`.
 
   ```bash
   docker network inspect backend-net
@@ -698,7 +698,7 @@ Preparar Nginx como único punto de entrada publicado hacia el host y conectarlo
   > **Validación.** Dentro de `Containers` deben aparecer `db`, `api` y `proxy`.
   {: .lab-note .info .compact}
 
-- **Paso 43.** Inspecciona también `frontend-net`.
+- {% include step_label.html %} Inspecciona también `frontend-net`.
 
   ```bash
   docker network inspect frontend-net
@@ -707,7 +707,7 @@ Preparar Nginx como único punto de entrada publicado hacia el host y conectarlo
   > **Validación.** Dentro de `Containers` debe aparecer `proxy`; `db` y `api` no deben pertenecer a esta red.
   {: .lab-note .info .compact}
 
-- **Paso 44.** Comprueba el endpoint local del reverse proxy.
+- {% include step_label.html %} Comprueba el endpoint local del reverse proxy.
 
   ```bash
   curl -s http://localhost:8080/proxy-health
@@ -716,7 +716,7 @@ Preparar Nginx como único punto de entrada publicado hacia el host y conectarlo
   > **Salida esperada.** Debe mostrarse `ok`.
   {: .lab-note .info .compact}
 
-- **Paso 45.** Comprueba la salud extremo a extremo.
+- {% include step_label.html %} Comprueba la salud extremo a extremo.
 
   ```bash
   curl -s http://localhost:8080/health
@@ -725,7 +725,7 @@ Preparar Nginx como único punto de entrada publicado hacia el host y conectarlo
   > **Salida esperada.** Debe recibirse `{"status":"ok","db":"up"}`.
   {: .lab-note .info .compact}
 
-- **Paso 46.** Consulta los usuarios desde el host utilizando únicamente Nginx.
+- {% include step_label.html %} Consulta los usuarios desde el host utilizando únicamente Nginx.
 
   ```bash
   curl -s http://localhost:8080/usuarios
@@ -747,7 +747,7 @@ Comprobar que los servicios sólo pueden resolverse desde redes compartidas y de
 
 #### Tarea 8.1
 
-- **Paso 47.** Verifica que PostgreSQL no tenga un puerto publicado en el host.
+- {% include step_label.html %} Verifica que PostgreSQL no tenga un puerto publicado en el host.
 
   ```bash
   docker port db
@@ -756,7 +756,7 @@ Comprobar que los servicios sólo pueden resolverse desde redes compartidas y de
   > **Salida esperada.** El comando no debe mostrar ninguna publicación de puerto.
   {: .lab-note .info .compact}
 
-- **Paso 48.** Revisa nuevamente la columna de puertos.
+- {% include step_label.html %} Revisa nuevamente la columna de puertos.
 
   {% raw %}
   ```bash
@@ -767,7 +767,7 @@ Comprobar que los servicios sólo pueden resolverse desde redes compartidas y de
   > **Salida esperada.** `db` puede mostrar `5432/tcp`, pero únicamente `proxy` debe mostrar una publicación como `0.0.0.0:8080->80/tcp`.
   {: .lab-note .info .compact}
 
-- **Paso 49.** Intenta resolver `db` desde un contenedor temporal conectado únicamente a `frontend-net`.
+- {% include step_label.html %} Intenta resolver `db` desde un contenedor temporal conectado únicamente a `frontend-net`.
 
   ```bash
   docker run --rm \
@@ -779,7 +779,7 @@ Comprobar que los servicios sólo pueden resolverse desde redes compartidas y de
   > **Resultado esperado.** La resolución debe fallar porque `db` no comparte `frontend-net`. Un error DNS en este paso representa el comportamiento esperado.
   {: .lab-note .important .compact}
 
-- **Paso 50.** Comprueba que el mismo nombre sí puede resolverse desde `backend-net`.
+- {% include step_label.html %} Comprueba que el mismo nombre sí puede resolverse desde `backend-net`.
 
   ```bash
   docker run --rm \
@@ -791,7 +791,7 @@ Comprobar que los servicios sólo pueden resolverse desde redes compartidas y de
   > **Salida esperada.** `db` debe resolverse a una dirección IP interna.
   {: .lab-note .info .compact}
 
-- **Paso 51.** Comprueba también que `api` puede resolverse y responder dentro de `backend-net`.
+- {% include step_label.html %} Comprueba también que `api` puede resolverse y responder dentro de `backend-net`.
 
   ```bash
   docker run --rm \
@@ -803,7 +803,7 @@ Comprobar que los servicios sólo pueden resolverse desde redes compartidas y de
   > **Salida esperada.** Debe mostrarse la resolución DNS de `api` seguida de la respuesta JSON del endpoint `/usuarios`.
   {: .lab-note .info .compact}
 
-- **Paso 52.** Resume la matriz de conectividad observada.
+- {% include step_label.html %} Resume la matriz de conectividad observada.
 
   <table class="lab-table">
     <thead>
@@ -866,7 +866,7 @@ Eliminar de manera controlada los contenedores, redes, volumen e imagen personal
 
 #### Tarea 9.1
 
-- **Paso 53.** Elimina los tres contenedores de la arquitectura.
+- {% include step_label.html %} Elimina los tres contenedores de la arquitectura.
 
   ```bash
   docker rm -f proxy api db
@@ -875,7 +875,7 @@ Eliminar de manera controlada los contenedores, redes, volumen e imagen personal
   > **Salida esperada.** Docker debe devolver `proxy`, `api` y `db`.
   {: .lab-note .info .compact}
 
-- **Paso 54.** Elimina las redes personalizadas después de retirar todos sus contenedores.
+- {% include step_label.html %} Elimina las redes personalizadas después de retirar todos sus contenedores.
 
   ```bash
   docker network rm backend-net frontend-net
@@ -884,7 +884,7 @@ Eliminar de manera controlada los contenedores, redes, volumen e imagen personal
   > **Salida esperada.** Docker debe devolver los nombres de ambas redes.
   {: .lab-note .info .compact}
 
-- **Paso 55.** Elimina el volumen PostgreSQL.
+- {% include step_label.html %} Elimina el volumen PostgreSQL.
 
   ```bash
   docker volume rm pg_data
@@ -896,7 +896,7 @@ Eliminar de manera controlada los contenedores, redes, volumen e imagen personal
   > **Salida esperada.** Docker debe devolver `pg_data`.
   {: .lab-note .info .compact}
 
-- **Paso 56.** Elimina únicamente la imagen construida específicamente para la API.
+- {% include step_label.html %} Elimina únicamente la imagen construida específicamente para la API.
 
   ```bash
   docker image rm api-agenda
@@ -905,7 +905,7 @@ Eliminar de manera controlada los contenedores, redes, volumen e imagen personal
   > **Salida esperada.** Docker debe eliminar la referencia `api-agenda:latest`.
   {: .lab-note .info .compact}
 
-- **Paso 57.** Realiza una validación final.
+- {% include step_label.html %} Realiza una validación final.
 
   ```bash
   docker ps -a --filter name=proxy
